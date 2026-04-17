@@ -1,0 +1,76 @@
+\section{Model Training and Implementation}
+
+The proposed two-stage rainfall prediction model is trained using a combination of Logistic Regression for binary classification and Ridge Regression for amount estimation. The entire pipeline is implemented in pure Python with zero external dependencies.
+
+\subsection{Training Process}
+\begin{itemize}
+\item Data loading from CSV (10,000 rows, 18 original features)
+\item Feature engineering: cyclical encoding, interaction terms, lag features (39 total)
+\item Z-score standardization of all features
+\item Logistic Regression trained via SGD with L2 regularization
+\item Ridge Regression solved in closed form with L2 penalty
+\item Hyperparameter grid search over LR, epochs, L2, and threshold
+\end{itemize}
+
+\vskip1ex
+
+%================ RAINFALL DISTRIBUTION =================
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]{rainfall_distribution.png}
+\caption{Rainfall Distribution — Zero-Inflated Target Variable}
+\end{figure}
+
+\vskip1ex
+
+%================ FLOWCHART =================
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]{model_flowchart.png}
+\caption{Training Pipeline Workflow}
+\end{figure}
+
+\vskip1ex
+
+%================ ARCHITECTURE =================
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]{model_architecture.png}
+\caption{Two-Stage Model Architecture}
+\end{figure}
+
+\vskip1ex
+
+%================ RESULTS =================
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]{classification_results.png}
+\caption{Classification Results — Confusion Matrix \& Metrics}
+\end{figure}
+
+\vskip1ex
+
+\subsection{Implementation Details}
+\begin{itemize}
+\item Pure Python (math, csv, json — standard library only)
+\item Custom implementations of Logistic \& Ridge Regression
+\item Gaussian inversion for closed-form Ridge solution
+\item SGD with learning rate decay for Logistic Regression
+\item JSON-based model serialization
+\end{itemize}
+
+\vskip1ex
+
+\subsection{Hyperparameter Tuning}
+\begin{itemize}
+\item Learning rate: \{0.01, 0.02, 0.03, 0.05\}
+\item Epochs: \{40, 60, 80, 100\}
+\item L2 penalty: \{0.0, 0.005, 0.01, 0.02\}
+\item Threshold: \{0.25, 0.30, 0.35, 0.40, 0.45, 0.50\}
+\item Best: lr=0.01, epochs=80, L2=0.01, threshold=0.40
+\end{itemize}
+
+\vskip1ex
+
+\subsection{Output}
+The system accepts a date (YYYY-MM-DD) and outputs: Rain/No-Rain classification with confidence, estimated rainfall amount in mm, rainfall category (Drizzle/Light/Moderate/Heavy), and seasonal historical context. It also supports 7-day weather forecasting and interactive terminal mode.

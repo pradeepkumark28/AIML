@@ -1,0 +1,28 @@
+{
+  "trained_at": "2026-04-17 16:22:25",
+  "dataset": "archive/synthetic_rainfall_data.csv",
+  "dataset_rows": 10000,
+  "feature_count": 39,
+  "classifier": {
+    "accuracy": 0.9265,
+    "precision": 0.8672839506172839,
+    "recall": 0.9020866773675762,
+    "f2": 0.8949044585987259,
+    "tp": 562,
+    "fp": 86,
+    "tn": 1291,
+    "fn": 61
+  },
+  "classifier_config": {
+    "lr": 0.01,
+    "epochs": 80,
+    "l2": 0.01,
+    "threshold": 0.4
+  },
+  "regressor": {
+    "mae": 7.303482839459641,
+    "rmse": 17.344210918685906,
+    "r2": 0.5013565465521744
+  },
+  "regressor_l2": 0.01
+}
